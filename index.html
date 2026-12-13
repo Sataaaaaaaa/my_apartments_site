@@ -15,7 +15,6 @@
         .container { display: flex; justify-content: center; gap: 40px; padding: 20px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
         .card-link { text-decoration: none; color: inherit; display: block; width: 350px; max-width: 100%; }
         
-        /* ЗАКРУГЛЕННЫЕ КАРТОЧКИ */
         .card { background: #fdfdfd; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.06); transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease; height: 100%; display: flex; flex-direction: column; }
         .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
         
@@ -32,7 +31,6 @@
         .card-btn i { margin-left: 8px; transition: transform 0.3s; }
         .card:hover .card-btn i { transform: translateX(5px); }
         
-        /* ЗАКРУГЛЕНИЯ ДЛЯ БЛОКА КАРТЫ */
         .map-section { background: #fdfdfd; max-width: 1100px; margin: 80px auto; padding: 50px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); text-align: center; }
         .map-section h2 { color: #111; margin-top: 0; font-weight: 500; font-size: 1.8em; letter-spacing: -0.5px; }
         .map-section p { color: #666; margin-bottom: 30px; font-weight: 300; }
@@ -41,7 +39,6 @@
         .map-container iframe { display: block; }
         
         .places-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; }
-        /* ЗАКРУГЛЕНИЯ ДЛЯ МАЛЕНЬКИХ КАРТОЧЕК */
         .place-card { background: #f4f4f4; padding: 30px 20px; border-radius: 16px; width: 220px; text-align: center; transition: background 0.3s, transform 0.3s; }
         .place-card:hover { background: #ebebeb; transform: translateY(-5px); }
         .icon-circle { width: 50px; height: 50px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px auto; box-shadow: 0 4px 10px rgba(0,0,0,0.05); font-size: 1.2em; color: #333; }
@@ -51,11 +48,15 @@
         .footer { background: #111; color: #fff; text-align: center; padding: 60px 20px; margin-top: auto; }
         .footer h3 { margin-top: 0; font-weight: 400; font-size: 1.5em; }
         .footer p { color: #999; margin: 15px 0 30px 0; font-weight: 300; }
+        
         .contact-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        /* ЗАКРУГЛЕНИЯ ДЛЯ КНОПОК */
         .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; background: #222; color: #fff; text-decoration: none; border-radius: 30px; font-weight: 500; transition: background 0.3s, transform 0.3s; border: 1px solid #333; }
         .btn:hover { background: #333; transform: translateY(-3px); }
         .btn i { font-size: 1.2em; }
+        
+        /* Стиль для кнопки MAX (выделим его чуть-чуть другим цветом или иконкой) */
+        .btn-max { background: #2b59c3; border-color: #2b59c3; }
+        .btn-max:hover { background: #1d3f8f; }
         
         @media (max-width: 768px) { h1 { font-size: 2.2em; } .container { gap: 30px; } .card-link { width: 100%; } .map-section { margin: 40px 15px; padding: 30px 20px; border-radius: 20px; } .places-grid { gap: 15px; } .place-card { width: 100%; } .contact-buttons { flex-direction: column; } .btn { width: 100%; justify-content: center; box-sizing: border-box; } }
     </style>
@@ -108,10 +109,27 @@
         <p>Все квартиры находятся по адресу: г. Шахты, пос. Майский, бульвар Аллейный, 11.</p>
         <div class="map-container"><iframe src="https://yandex.ru/map-widget/v1/?text=Шахты%2C%20бульвар%20Аллейный%2C%2011&z=16" width="100%" height="400" frameborder="0" allowfullscreen="true"></iframe></div>
         <div class="places-grid">
-            <div class="place-card"><div class="icon-circle"><i class="fas fa-shopping-basket"></i></div><h4>Магазин «Магнит»</h4><p>В шаговой доступности для продуктов.</p></div>
-            <div class="place-card"><div class="icon-circle"><i class="fas fa-pills"></i></div><h4>Аптека</h4><p>Рядом с домом есть аптечный пункт.</p></div>
-            <div class="place-card"><div class="icon-circle"><i class="fas fa-box-open"></i></div><h4>Пункт Ozon</h4><p>Находится в этом же доме.</p></div>
-            <div class="place-card"><div class="icon-circle"><i class="fas fa-mug-hot"></i></div><h4>Местное кафе</h4><p>Место, где можно быстро перекусить.</p></div>
+            <div class="place-card">
+                <div class="icon-circle"><i class="fas fa-shopping-basket"></i></div>
+                <h4>Магазин «Магнит»</h4>
+                <p>В шаговой доступности для продуктов.</p>
+            </div>
+            <div class="place-card">
+                <div class="icon-circle"><i class="fas fa-pills"></i></div>
+                <h4>Аптека</h4>
+                <p>Рядом с домом есть аптечный пункт.</p>
+            </div>
+            <!-- ОБНОВЛЕННЫЙ БЛОК ДЛЯ ПУНКТОВ ВЫДАЧИ -->
+            <div class="place-card">
+                <div class="icon-circle"><i class="fas fa-box-open"></i></div>
+                <h4>Ozon и Wildberries</h4>
+                <p>Пункты выдачи заказов находятся прямо в нашем доме.</p>
+            </div>
+            <div class="place-card">
+                <div class="icon-circle"><i class="fas fa-mug-hot"></i></div>
+                <h4>Местное кафе</h4>
+                <p>Место, где можно быстро перекусить.</p>
+            </div>
         </div>
     </div>
     <div class="footer">
@@ -119,7 +137,9 @@
         <p>Свяжитесь со мной для бронирования:</p>
         <div class="contact-buttons">
             <a href="tel:+79094298915" class="btn"><i class="fas fa-phone-alt"></i> +7 (909) 429-89-15</a>
-            <a href="https://t.me/biaquwx" class="btn" target="_blank"><i class="fab fa-telegram-plane"></i> Написать в Telegram</a>
+            <a href="https://t.me/biaquwx" class="btn" target="_blank"><i class="fab fa-telegram-plane"></i> Telegram</a>
+            <!-- НОВАЯ КНОПКА ДЛЯ MAX -->
+            <a href="tel:+79094298915" class="btn btn-max"><i class="fas fa-comment-dots"></i> Написать в MAX</a>
         </div>
     </div>
 </body>
