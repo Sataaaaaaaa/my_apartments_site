@@ -4,51 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Уютные студии в Шахтах</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        body { margin: 0; font-family: 'Inter', sans-serif; background-color: #f4f5f7; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
-        .header { text-align: center; padding: 60px 20px; }
-        h1 { font-size: 2.8em; font-weight: 600; margin-bottom: 10px; color: #1a1a1a; letter-spacing: -0.5px; }
-        .header p { font-size: 1.1em; color: #666; font-weight: 300; }
-        .container { display: flex; justify-content: center; gap: 30px; padding: 20px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
-        .card-link { text-decoration: none; color: inherit; display: block; width: 340px; max-width: 100%; }
-        .card { background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%; display: flex; flex-direction: column; border: 1px solid #eaeaea; }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(0,0,0,0.1); }
-        .img-wrapper { overflow: hidden; height: 220px; }
-        .card img { width: 100%; height: 100%; object-fit: cover; background-color: #e0e0e0; transition: transform 0.5s ease; }
-        .card:hover img { transform: scale(1.05); }
-        .card-content { padding: 25px; text-align: center; flex-grow: 1; }
-        .card h2 { margin: 0 0 15px 0; font-size: 1.3em; font-weight: 600; color: #222; }
-        .card p { color: #666; font-size: 0.95em; line-height: 1.6; margin: 0; font-weight: 300; }
-        .map-section { background: #ffffff; max-width: 1100px; margin: 60px auto; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eaeaea; text-align: center; }
-        .map-section h2 { color: #1a1a1a; margin-top: 0; font-weight: 600; }
-        .map-section p { color: #555; margin-bottom: 25px; }
-        .map-container { border-radius: 8px; overflow: hidden; border: 1px solid #ddd; margin-bottom: 30px; }
+        body { margin: 0; font-family: 'Inter', sans-serif; background-color: #e5e5e5; color: #222; display: flex; flex-direction: column; min-height: 100vh; }
+        .header { text-align: center; padding: 80px 20px 60px 20px; }
+        h1 { font-size: 3em; font-weight: 500; margin-bottom: 15px; color: #111; letter-spacing: -1px; }
+        .header p { font-size: 1.1em; color: #666; font-weight: 300; letter-spacing: 0.5px; }
+        .container { display: flex; justify-content: center; gap: 40px; padding: 20px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+        .card-link { text-decoration: none; color: inherit; display: block; width: 350px; max-width: 100%; }
+        .card { background: #fdfdfd; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.06); transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease; height: 100%; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+        .img-wrapper { overflow: hidden; height: 250px; background: #d4d4d4; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease, filter 0.6s ease; filter: grayscale(20%); }
+        .card:hover img { transform: scale(1.06); filter: grayscale(0%); }
+        .card-content { padding: 30px; text-align: left; flex-grow: 1; }
+        .card h2 { margin: 0 0 10px 0; font-size: 1.4em; font-weight: 500; color: #111; letter-spacing: -0.5px; }
+        .card p { color: #777; font-size: 0.95em; line-height: 1.7; margin: 0; font-weight: 300; }
+        .map-section { background: #fdfdfd; max-width: 1100px; margin: 80px auto; padding: 50px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); text-align: center; }
+        .map-section h2 { color: #111; margin-top: 0; font-weight: 500; font-size: 1.8em; letter-spacing: -0.5px; }
+        .map-section p { color: #666; margin-bottom: 30px; font-weight: 300; }
+        .map-container { border-radius: 2px; overflow: hidden; border: 1px solid #ddd; margin-bottom: 40px; filter: grayscale(100%) contrast(1.1); }
         .map-container iframe { display: block; }
-        .places-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-        .place-card { background: #f9f9f9; padding: 20px; border-radius: 8px; width: 200px; text-align: left; border: 1px solid #eee; }
-        .place-icon { font-size: 1.5em; display: block; margin-bottom: 10px; }
-        .place-card h4 { margin: 5px 0; color: #333; font-size: 1em; }
-        .place-card p { font-size: 0.85em; color: #777; margin: 0; line-height: 1.4; }
-        .footer { background: #222; color: #fff; text-align: center; padding: 40px 20px; margin-top: auto; }
-        .footer h3 { margin-top: 0; font-weight: 400; }
-        .footer p { color: #aaa; margin: 10px 0; }
-        .footer a { color: #fff; text-decoration: none; font-weight: 600; border-bottom: 1px solid #555; transition: border-color 0.3s; }
+        .places-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; }
+        .place-card { background: #f4f4f4; padding: 25px; border-radius: 4px; width: 220px; text-align: left; }
+        .place-icon { font-size: 1.5em; display: block; margin-bottom: 15px; filter: grayscale(100%); }
+        .place-card h4 { margin: 5px 0 10px 0; color: #111; font-size: 1.05em; font-weight: 500; }
+        .place-card p { font-size: 0.85em; color: #777; margin: 0; line-height: 1.5; font-weight: 300; }
+        .footer { background: #111; color: #fff; text-align: center; padding: 60px 20px; margin-top: auto; }
+        .footer h3 { margin-top: 0; font-weight: 400; font-size: 1.5em; }
+        .footer p { color: #999; margin: 15px 0; font-weight: 300; }
+        .footer a { color: #fff; text-decoration: none; font-weight: 400; border-bottom: 1px solid #444; transition: border-color 0.3s; }
         .footer a:hover { border-color: #fff; }
-        @media (max-width: 768px) { h1 { font-size: 2em; } .container { gap: 20px; padding: 10px; } .card-link { width: 100%; } .map-section { margin: 30px 15px; padding: 20px; } .places-grid { gap: 10px; } .place-card { width: 100%; } }
+        @media (max-width: 768px) { h1 { font-size: 2.2em; } .container { gap: 30px; } .card-link { width: 100%; } .map-section { margin: 40px 15px; padding: 30px 20px; } .places-grid { gap: 15px; } .place-card { width: 100%; } }
     </style>
 </head>
 <body>
     <div class="header"><h1>Уютные студии в аренду</h1><p>Выберите идеальный вариант для вашей поездки</p></div>
     <div class="container">
-        <a href="flat1.html" class="card-link"><div class="card"><div class="img-wrapper"><img src="static/flat1.jpg" alt="Студия 1"></div><div class="card-content"><h2>Студия №1 (Светлая)</h2><p>Уютная студия с современным ремонтом. Всё необходимое для комфортного проживания: удобная кровать, мини-кухня, быстрый Wi-Fi. Идеально для одного или пары.</p></div></div></a>
-        <a href="flat2.html" class="card-link"><div class="card"><div class="img-wrapper"><img src="static/flat2.jpg" alt="Студия 2"></div><div class="card-content"><h2>Студия №2 (В центре)</h2><p>Стильная студия в самом сердце города. Панорамные окна, продуманное пространство и тихий двор. Рядом метро и все достопримечательности.</p></div></div></a>
-        <a href="flat3.html" class="card-link"><div class="card"><div class="img-wrapper"><img src="static/flat3.jpg" alt="Студия 3"></div><div class="card-content"><h2>Студия №3 (Комфорт)</h2><p>Просторная и очень теплая студия. Большая кровать, оборудованная кухня и рабочее место. Отличный вариант для командировок или отдыха.</p></div></div></a>
+        <a href="flat1.html" class="card-link"><div class="card"><div class="img-wrapper"><img src="static/flat1.jpg" alt="Студия 1"></div><div class="card-content"><h2>Студия №1 (Светлая)</h2><p>Уютная студия с современным ремонтом. Всё необходимое для комфортного проживания: удобная кровать, мини-кухня, быстрый Wi-Fi.</p></div></div></a>
+        <a href="flat2.html" class="card-link"><div class="card"><div class="img-wrapper"><img src="static/flat2.jpg" alt="Студия 2"></div><div class="card-content"><h2>Студия №2 (В центре)</h2><p>Стильная студия в самом сердце города. Панорамные окна, продуманное пространство и тихий двор.</p></div></div></a>
+        <a href="flat3.html" class="card-link"><div class="card"><div class="img-wrapper"><img src="static/flat3.jpg" alt="Студия 3"></div><div class="card-content"><h2>Студия №3 (Комфорт)</h2><p>Просторная и очень теплая студия. Большая кровать, оборудованная кухня и рабочее место.</p></div></div></a>
     </div>
     <div class="map-section">
-        <h2>📍 Расположение и инфраструктура</h2>
+        <h2>Расположение и инфраструктура</h2>
         <p>Все квартиры находятся по адресу: г. Шахты, пос. Майский, бульвар Аллейный, 11.</p>
-        <div class="map-container"><iframe src="https://yandex.ru/map-widget/v1/?text=Шахты%2C%20бульвар%20Аллейный%2C%2011&z=16" width="100%" height="350" frameborder="0" allowfullscreen="true"></iframe></div>
+        <div class="map-container"><iframe src="https://yandex.ru/map-widget/v1/?text=Шахты%2C%20бульвар%20Аллейный%2C%2011&z=16" width="100%" height="400" frameborder="0" allowfullscreen="true"></iframe></div>
         <div class="places-grid">
             <div class="place-card"><span class="place-icon">🛒</span><h4>Магазин «Магнит»</h4><p>В шаговой доступности для продуктов.</p></div>
             <div class="place-card"><span class="place-icon">💊</span><h4>Аптека</h4><p>Рядом с домом есть аптечный пункт.</p></div>
@@ -58,7 +58,7 @@
     </div>
     <div class="footer">
         <h3>Остались вопросы?</h3><p>Свяжитесь со мной для бронирования:</p>
-        <p>📞 <a href="tel:+79094298915">+7 (909) 429-89-15</a></p><p>✈️ <a href="https://t.me/biaquwx">@biaquwx</a> (Telegram)</p>
+        <p><a href="tel:+79094298915">+7 (909) 429-89-15</a></p><p><a href="https://t.me/biaquwx">@biaquwx</a> (Telegram)</p>
     </div>
 </body>
 </html>
