@@ -13,17 +13,25 @@
         .title-area { text-align: center; margin-bottom: 50px; }
         .title-area h1 { font-weight: 500; color: #111; font-size: 2.5em; margin-bottom: 15px; letter-spacing: -0.5px; }
         .address { color: #777; font-size: 1em; font-weight: 300; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        
         .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 50px; }
-        .gallery img { width: 100%; height: 280px; object-fit: cover; border-radius: 4px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); filter: grayscale(20%); transition: filter 0.4s, transform 0.4s; }
+        .gallery img { width: 100%; height: 280px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); filter: grayscale(20%); transition: filter 0.4s, transform 0.4s; }
         .gallery img:hover { filter: grayscale(0%); transform: scale(1.02); }
-        .info-block { background: #fdfdfd; padding: 40px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 40px; }
+        
+        .info-block { background: #fdfdfd; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 40px; }
         .info-block h2 { font-weight: 500; font-size: 1.5em; margin-top: 0; color: #111; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 25px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
         .info-block p { line-height: 1.8; color: #555; font-weight: 300; margin-bottom: 15px; }
-        .rules { background: #f4f4f4; padding: 30px; border-radius: 4px; }
+        
+        .amenities { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+        .amenity { display: flex; align-items: center; gap: 10px; color: #555; font-weight: 300; font-size: 0.95em; width: calc(33.333% - 20px); }
+        .amenity i { color: #888; font-size: 1.2em; width: 25px; text-align: center; }
+
+        .rules { background: #f4f4f4; padding: 30px; border-radius: 16px; }
         .rules h3 { margin-top: 0; font-weight: 500; color: #222; margin-bottom: 20px; }
         .rules p { margin-bottom: 12px; color: #666; display: flex; align-items: center; gap: 10px; }
         .rules p i { color: #888; width: 20px; text-align: center; }
-        @media (max-width: 600px) { .title-area h1 { font-size: 2em; } .info-block { padding: 25px; } .gallery img { height: 220px; } }
+        
+        @media (max-width: 600px) { .title-area h1 { font-size: 2em; } .info-block { padding: 25px; } .gallery img { height: 220px; } .amenity { width: 100%; } }
     </style>
 </head>
 <body>
@@ -34,7 +42,27 @@
             <div class="address"><i class="fas fa-map-marker-alt"></i> г. Шахты, пос. Майский, бульвар Аллейный, 11</div>
         </div>
         <div class="gallery"><img src="static/flat3_1.jpg" alt="Фото 1"><img src="static/flat3_2.jpg" alt="Фото 2"><img src="static/flat3_3.jpg" alt="Фото 3"></div>
-        <div class="info-block"><h2><i class="fas fa-info-circle"></i> Описание</h2><p>Просторная и теплая студия со всем необходимым для отдыха. В квартире есть все принадлежности, чтобы вы чувствовали себя как дома. Благодаря близости к трассе М4, сюда удобно заехать, чтобы передохнуть и продолжить путь.</p></div>
+        
+        <div class="info-block">
+            <h2><i class="fas fa-info-circle"></i> Описание</h2>
+            <p>Просторная и теплая студия со всем необходимым для отдыха. В квартире есть все принадлежности, чтобы вы чувствовали себя как дома. Благодаря близости к трассе М4, сюда удобно заехать, чтобы передохнуть и продолжить путь.</p>
+        </div>
+
+        <div class="info-block">
+            <h2><i class="fas fa-check-circle"></i> Что есть в квартире</h2>
+            <div class="amenities">
+                <div class="amenity"><i class="fas fa-wifi"></i> Wi-Fi</div>
+                <div class="amenity"><i class="fas fa-wind"></i> Фен</div>
+                <div class="amenity"><i class="fas fa-soap"></i> Мыло и гигиена</div>
+                <div class="amenity"><i class="fas fa-utensils"></i> Посуда</div>
+                <div class="amenity"><i class="fas fa-tv"></i> Телевизор</div>
+                <div class="amenity"><i class="fas fa-bed"></i> Постельное белье</div>
+                <div class="amenity"><i class="fas fa-mug-hot"></i> Чайник</div>
+                <div class="amenity"><i class="fas fa-shower"></i> Душ</div>
+                <div class="amenity"><i class="fas fa-tshirt"></i> Полотенца</div>
+            </div>
+        </div>
+
         <div class="info-block"><h2><i class="fas fa-clipboard-list"></i> Правила проживания</h2>
             <div class="rules">
                 <p><i class="fas fa-clock"></i> <strong>Заезд:</strong> после 14:00</p>
