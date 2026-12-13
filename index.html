@@ -54,7 +54,7 @@
         .btn:hover { background: #333; transform: translateY(-3px); }
         .btn i { font-size: 1.2em; }
         
-        /* Стиль для кнопки MAX (выделим его чуть-чуть другим цветом или иконкой) */
+        /* Стиль для кнопки MAX */
         .btn-max { background: #2b59c3; border-color: #2b59c3; }
         .btn-max:hover { background: #1d3f8f; }
         
@@ -119,7 +119,6 @@
                 <h4>Аптека</h4>
                 <p>Рядом с домом есть аптечный пункт.</p>
             </div>
-            <!-- ОБНОВЛЕННЫЙ БЛОК ДЛЯ ПУНКТОВ ВЫДАЧИ -->
             <div class="place-card">
                 <div class="icon-circle"><i class="fas fa-box-open"></i></div>
                 <h4>Ozon и Wildberries</h4>
@@ -138,8 +137,8 @@
         <div class="contact-buttons">
             <a href="tel:+79094298915" class="btn"><i class="fas fa-phone-alt"></i> +7 (909) 429-89-15</a>
             <a href="https://t.me/biaquwx" class="btn" target="_blank"><i class="fab fa-telegram-plane"></i> Telegram</a>
-            <!-- НОВАЯ КНОПКА ДЛЯ MAX -->
-            <a href="tel:+79094298915" class="btn btn-max"><i class="fas fa-comment-dots"></i> Написать в MAX</a>
+            <!-- Кнопка MAX с копированием номера -->
+            <a href="#" onclick="navigator.clipboard.writeText('+79094298915'); alert('Номер +7 (909) 429-89-15 скопирован! Вставьте его в MAX для поиска.'); return false;" class="btn btn-max"><i class="fas fa-comment-dots"></i> Написать в MAX</a>
         </div>
     </div>
 </body>
