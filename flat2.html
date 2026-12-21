@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Студия №2 (В центре)</title>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Студия №2 (Уютная студия)</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -13,39 +13,55 @@
         .title-area { text-align: center; margin-bottom: 50px; }
         .title-area h1 { font-weight: 500; color: #111; font-size: 2.5em; margin-bottom: 15px; letter-spacing: -0.5px; }
         .address { color: #777; font-size: 1em; font-weight: 300; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        
         .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 50px; }
         .gallery img { width: 100%; height: 280px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); filter: grayscale(20%); transition: filter 0.4s, transform 0.4s; }
         .gallery img:hover { filter: grayscale(0%); transform: scale(1.02); }
-        
         .info-block { background: #fdfdfd; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 40px; }
         .info-block h2 { font-weight: 500; font-size: 1.5em; margin-top: 0; color: #111; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 25px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
         .info-block p { line-height: 1.8; color: #555; font-weight: 300; margin-bottom: 15px; }
-        
         .amenities { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
         .amenity { display: flex; align-items: center; gap: 10px; color: #555; font-weight: 300; font-size: 0.95em; width: calc(33.333% - 20px); }
         .amenity i { color: #888; font-size: 1.2em; width: 25px; text-align: center; }
-
         .rules { background: #f4f4f4; padding: 30px; border-radius: 16px; }
-        .rules h3 { margin-top: 0; font-weight: 500; color: #222; margin-bottom: 20px; }
         .rules p { margin-bottom: 12px; color: #666; display: flex; align-items: center; gap: 10px; }
         .rules p i { color: #888; width: 20px; text-align: center; }
-        
-        @media (max-width: 600px) { .title-area h1 { font-size: 2em; } .info-block { padding: 25px; } .gallery img { height: 220px; } .amenity { width: 100%; } }
+        .price-block { background: #eef6ff; border-radius: 16px; padding: 30px; margin-bottom: 40px; }
+        .price-block h3 { margin-top: 0; color: #111; }
+        .price-block .big { font-size: 2em; font-weight: 600; color: #111; }
+        .price-block p { color: #555; margin: 8px 0; }
+        .booking { background: #fdfdfd; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+        .booking h2 { margin-top: 0; font-weight: 500; }
+        .booking input, .booking select, .booking textarea { width: 100%; padding: 12px 15px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 0.95em; box-sizing: border-box; }
+        .booking textarea { min-height: 100px; resize: vertical; }
+        .booking button { background: #2b59c3; color: #fff; border: none; padding: 15px 30px; border-radius: 30px; font-weight: 500; cursor: pointer; font-size: 1em; transition: background 0.3s; }
+        .booking button:hover { background: #1d3f8f; }
+        .consent { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; font-size: 0.9em; color: #555; }
+        .consent input { width: auto; margin-top: 3px; }
+        .consent a { color: #2b59c3; }
+        @media (max-width: 600px) { .title-area h1 { font-size: 2em; } .info-block, .booking { padding: 25px; } .gallery img { height: 220px; } .amenity { width: 100%; } }
     </style>
 </head>
 <body>
-    <div class="top-bar"><a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Вернуться на главную</a></div>
+    <div class="top-bar"><a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Вернуться на главную</a></div>
     <div class="content">
         <div class="title-area">
-            <h1>Студия №2 (В центре)</h1>
-            <div class="address"><i class="fas fa-map-marker-alt"></i> г. Шахты, пос. Майский, бульвар Аллейный, 11</div>
+            <h1>Студия №2 (Уютная студия)</h1>
+            <div class="address"><i class="fas fa-map-marker-alt"></i> г. Шахты, пос. Майский, 500 м от федеральной трассы М-4</div>
         </div>
-        <div class="gallery"><img src="static/flat2_1.jpg" alt="Фото 1"><img src="static/flat2_2.jpg" alt="Фото 2"><img src="static/flat2_3.jpg" alt="Фото 3"></div>
-        
+
+        <div class="gallery">
+            <img src="{{ url_for('static', filename='flat2_1.jpg') }}" alt="Фото 1">
+            <img src="{{ url_for('static', filename='flat2_2.jpg') }}" alt="Фото 2">
+            <img src="{{ url_for('static', filename='flat2_3.jpg') }}" alt="Фото 3">
+            <img src="{{ url_for('static', filename='flat2_4.jpg') }}" alt="Фото 4">
+            <img src="{{ url_for('static', filename='flat2_5.jpg') }}" alt="Фото 5">
+            <img src="{{ url_for('static', filename='flat2_6.jpg') }}" alt="Фото 6">
+        </div>
+
         <div class="info-block">
             <h2><i class="fas fa-info-circle"></i> Описание</h2>
-            <p>Стильная студия, в которой есть всё для комфортной остановки. Мы подготовили для вас все принадлежности, включая средства гигиены и посуду. Расположение очень удобное — рядом с трассой М4, что делает её отличным выбором для путешественников на машине.</p>
+            <p>Сдаётся чистая и уютная квартира на <strong>4 человек</strong>, находящаяся в 1 минуте от трассы М-4 «Дон» (пос. Майский, г. Шахты). Рядом рынок, «Магнит», аптека, во дворе есть парковочное место. Возможен поздний заезд и ранний выезд.</p>
+            <p>Квартира оборудована всем для комфортного проживания: 2-спальный диван, 2-спальная кровать, телевизор, шкаф, холодильник, стиральная машина, СВЧ-печь, сплит-система, чистое постельное бельё и полотенца, фен, посуда, Wi-Fi, Яндекс.Колонка «Алиса», панорамный прозрачный балкон.</p>
         </div>
 
         <div class="info-block">
@@ -53,24 +69,52 @@
             <div class="amenities">
                 <div class="amenity"><i class="fas fa-wifi"></i> Wi-Fi</div>
                 <div class="amenity"><i class="fas fa-wind"></i> Фен</div>
-                <div class="amenity"><i class="fas fa-soap"></i> Мыло и гигиена</div>
                 <div class="amenity"><i class="fas fa-utensils"></i> Посуда</div>
                 <div class="amenity"><i class="fas fa-tv"></i> Телевизор</div>
-                <div class="amenity"><i class="fas fa-bed"></i> Постельное белье</div>
-                <div class="amenity"><i class="fas fa-mug-hot"></i> Чайник</div>
-                <div class="amenity"><i class="fas fa-shower"></i> Душ</div>
-                <div class="amenity"><i class="fas fa-tshirt"></i> Полотенца</div>
+                <div class="amenity"><i class="fas fa-bed"></i> Кровать + диван</div>
+                <div class="amenity"><i class="fas fa-snowflake"></i> Сплит-система</div>
+                <div class="amenity"><i class="fas fa-mug-hot"></i> Чайник, СВЧ</div>
+                <div class="amenity"><i class="fas fa-tshirt"></i> Стиральная машина</div>
+                <div class="amenity"><i class="fas fa-robot"></i> Яндекс.Колонка «Алиса»</div>
+                <div class="amenity"><i class="fas fa-door-open"></i> Панорамный балкон</div>
             </div>
         </div>
 
-        <div class="info-block"><h2><i class="fas fa-clipboard-list"></i> Правила проживания</h2>
+        <div class="price-block">
+            <h3>Стоимость</h3>
+            <div class="big">2700 ₽ / ночь</div>
+            <p>За 1 ночь для 2 человек. Доплата за каждого следующего гостя — <strong>500 ₽</strong>.</p>
+            <p>Доплата за животное — <strong>500 ₽</strong> (оплачивается отдельно при заселении).</p>
+            <p>Залог — <strong>2000 ₽</strong>, возвращается при выселении.</p>
+            <p>Минимальный срок бронирования — <strong>от 1 суток</strong>.</p>
+        </div>
+
+        <div class="info-block">
+            <h2><i class="fas fa-clipboard-list"></i> Правила проживания</h2>
             <div class="rules">
-                <p><i class="fas fa-clock"></i> <strong>Заезд:</strong> после 14:00</p>
-                <p><i class="fas fa-clock"></i> <strong>Выезд:</strong> до 12:00</p>
+                <p><i class="fas fa-clock"></i> <strong>Заезд:</strong> с 14:00, <strong>выезд:</strong> до 12:00</p>
+                <p><i class="fas fa-id-card"></i> Заселение по паспорту (без паспорта не заселяем)</p>
                 <p><i class="fas fa-ban"></i> <strong>Курение:</strong> строго запрещено</p>
-                <p><i class="fas fa-paw"></i> <strong>Животные:</strong> по предварительному согласованию</p>
-                <p><i class="fas fa-volume-mute"></i> Просим соблюдать тишину после 23:00.</p>
+                <p><i class="fas fa-paw"></i> <strong>Животные:</strong> можно за доплату 500 ₽</p>
+                <p><i class="fas fa-broom"></i> Уборка проводится после каждого гостя</p>
+                <p><i class="fas fa-file-invoice"></i> Отчётные документы предоставляются</p>
             </div>
+        </div>
+
+        <div class="booking">
+            <h2><i class="fas fa-calendar-check"></i> Забронировать</h2>
+            <form onsubmit="event.preventDefault(); alert('Спасибо! Заявка отправлена. Мы свяжемся с вами.');">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="tel" placeholder="Телефон" required>
+                <input type="date" required>
+                <input type="number" min="1" placeholder="Количество гостей" required>
+                <textarea placeholder="Комментарий (даты, пожелания)"></textarea>
+                <label class="consent">
+                    <input type="checkbox" required>
+                    <span>Я согласен(на) на обработку персональных данных в соответствии с <a href="/privacy" target="_blank">соглашением</a>.</span>
+                </label>
+                <button type="submit">Отправить заявку</button>
+            </form>
         </div>
     </div>
 </body>

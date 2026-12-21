@@ -6,7 +6,6 @@ app = Flask(__name__)
 def home():
     return render_template('index.html')
 
-# Маршруты для квартир
 @app.route('/flat1')
 def flat1():
     return render_template('flat1.html')
@@ -18,6 +17,10 @@ def flat2():
 @app.route('/flat3')
 def flat3():
     return render_template('flat3.html')
+
+@app.route('/privacy')
+def privacy():
+    return render_template('privacy.html')
 
 if __name__ == '__main__':
     app.run(debug=True)
