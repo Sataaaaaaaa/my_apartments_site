@@ -1,44 +1,69 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Студия №1 (Крупногабаритная)</title>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студия №1 (Крупногабаритная)</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { margin: 0; font-family: 'Inter', sans-serif; background: #f1f1f3; color: #1c1c1e; }
-        .top-bar { background: #fdfdfd; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .back-link { color: #666; text-decoration: none; font-weight: 500; font-size: 0.95em; display: inline-flex; align-items: center; gap: 8px; }
-        .back-link:hover { color: #111; }
-        .content { max-width: 900px; margin: 60px auto; padding: 0 20px; }
-        .title-area { text-align: center; margin-bottom: 50px; }
-        .title-area h1 { font-weight: 700; color: #111; font-size: 2.5em; margin-bottom: 15px; letter-spacing: -0.5px; }
-        .address { color: #777; font-size: 1em; font-weight: 400; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 50px; }
-        .gallery img { width: 100%; height: 280px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: transform 0.4s; }
-        .gallery img:hover { transform: scale(1.02); }
-        .info-block { background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 40px; }
-        .info-block h2 { font-weight: 600; font-size: 1.5em; margin-top: 0; color: #111; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; }
-        .info-block p { line-height: 1.8; color: #555; margin-bottom: 15px; }
-        .amenities { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
-        .amenity { display: flex; align-items: center; gap: 10px; color: #555; font-size: 0.95em; width: calc(33.333% - 20px); }
-        .amenity i { color: #888; font-size: 1.2em; width: 25px; text-align: center; }
-        .rules { background: #f4f4f4; padding: 30px; border-radius: 16px; }
+        :root {
+            --ink: #1c1c1e;
+            --muted: #6b6b70;
+            --line: #e2e2e6;
+            --bg: #f1f1f3;
+            --accent-soft: #ececef;
+        }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); }
+        .top-bar { background: #fff; padding: 18px 24px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 10; }
+        .back-link { color: #555; text-decoration: none; font-weight: 500; font-size: 0.95em; display: inline-flex; align-items: center; gap: 8px; transition: color .2s; }
+        .back-link:hover { color: #000; }
+        .content { max-width: 960px; margin: 50px auto; padding: 0 20px; }
+        .title-area { text-align: center; margin-bottom: 40px; animation: rise .8s ease both; }
+        .title-area h1 { font-weight: 800; color: #111; font-size: clamp(1.8em, 4vw, 2.5em); margin-bottom: 12px; letter-spacing: -0.6px; }
+        .address { color: #777; font-size: 1em; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Галерея: первое фото крупное */
+        .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 180px; gap: 14px; margin-bottom: 40px; animation: rise .9s ease .1s both; }
+        .gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 24px rgba(0,0,0,0.08); transition: transform .4s ease, box-shadow .4s ease; cursor: pointer; }
+        .gallery img:hover { transform: scale(1.025); box-shadow: 0 16px 34px rgba(0,0,0,0.14); }
+        .gallery img:first-child { grid-row: span 2; }
+
+        .info-block { background: #fff; padding: 36px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-bottom: 28px; animation: rise .9s ease both; }
+        .info-block:nth-of-type(2) { animation-delay: .15s; }
+        .info-block:nth-of-type(3) { animation-delay: .25s; }
+        .info-block h2 { font-weight: 600; font-size: 1.4em; margin-top: 0; color: #111; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 22px; display: flex; align-items: center; gap: 10px; }
+        .info-block p { line-height: 1.8; color: #555; margin-bottom: 14px; }
+        .amenities { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+        .amenity { display: flex; align-items: center; gap: 10px; color: #555; font-size: 0.95em; width: calc(33.333% - 16px); }
+        .amenity i { color: #888; font-size: 1.15em; width: 24px; text-align: center; }
+
+        .price-block { background: var(--accent-soft); border-radius: 16px; padding: 28px; margin-bottom: 28px; }
+        .price-block h3 { margin-top: 0; color: #111; }
+        .price-block .big { font-size: 2em; font-weight: 800; color: #111; letter-spacing: -0.5px; }
+        .price-block p { color: #555; margin: 8px 0; }
+
+        .rules { background: #f7f7f8; padding: 26px; border-radius: 16px; }
         .rules p { margin-bottom: 12px; color: #666; display: flex; align-items: center; gap: 10px; }
         .rules p i { color: #888; width: 20px; text-align: center; }
-        .price-block { background: #ececef; border-radius: 16px; padding: 30px; margin-bottom: 40px; }
-        .price-block h3 { margin-top: 0; color: #111; }
-        .price-block .big { font-size: 2em; font-weight: 700; color: #111; }
-        .price-block p { color: #555; margin: 8px 0; }
-        .booking { background: #fff; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+
+        .booking { background: #fff; padding: 36px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); animation: rise .9s ease .35s both; }
         .booking h2 { margin-top: 0; font-weight: 600; }
-        .booking input, .booking textarea { width: 100%; padding: 12px 15px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 0.95em; box-sizing: border-box; }
+        .booking input, .booking textarea { width: 100%; padding: 12px 15px; margin-bottom: 14px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 0.95em; }
         .booking textarea { min-height: 100px; resize: vertical; }
-        .booking button { background: #1c1c1e; color: #fff; border: none; padding: 15px 30px; border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 1em; }
-        .booking button:hover { background: #000; }
-        .consent { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; font-size: 0.9em; color: #555; }
+        .booking button { background: var(--ink); color: #fff; border: none; padding: 14px 28px; border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 1em; transition: background .25s, transform .25s; }
+        .booking button:hover { background: #000; transform: translateY(-2px); }
+        .consent { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 18px; font-size: 0.9em; color: #555; }
         .consent input { width: auto; margin-top: 3px; }
-        .consent a { color: #1c1c1e; }
-        @media (max-width: 600px) { .title-area h1 { font-size: 2em; } .info-block, .booking { padding: 25px; } .gallery img { height: 220px; } .amenity { width: 100%; } }
+        .consent a { color: #111; }
+
+        @media (max-width: 700px) {
+            .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
+            .gallery img:first-child { grid-column: span 2; grid-row: span 1; }
+            .info-block, .booking { padding: 24px; }
+            .amenity { width: 100%; }
+        }
     </style>
 </head>
 <body>
@@ -50,12 +75,12 @@
         </div>
 
         <div class="gallery">
-            <img src="static/flat1_1.jpg" alt="Фото 1">
-            <img src="static/flat1_2.jpg" alt="Фото 2">
-            <img src="static/flat1_3.jpg" alt="Фото 3">
-            <img src="static/flat1_4.jpg" alt="Фото 4">
-            <img src="static/flat1_5.jpg" alt="Фото 5">
-            <img src="static/flat1_6.jpg" alt="Фото 6">
+            <img src="static/flat1_1.jpg" alt="Фото 1" onerror="this.style.display='none'">
+            <img src="static/flat1_2.jpg" alt="Фото 2" onerror="this.style.display='none'">
+            <img src="static/flat1_3.jpg" alt="Фото 3" onerror="this.style.display='none'">
+            <img src="static/flat1_4.jpg" alt="Фото 4" onerror="this.style.display='none'">
+            <img src="static/flat1_5.jpg" alt="Фото 5" onerror="this.style.display='none'">
+            <img src="static/flat1_6.jpg" alt="Фото 6" onerror="this.style.display='none'">
         </div>
 
         <div class="info-block">
