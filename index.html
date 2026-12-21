@@ -3,176 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Уютные студии в Шахтах</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Квартиры посуточно · Шахты, Майский</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { margin: 0; font-family: 'Inter', sans-serif; background: #eef4fb; color: #1a1a1a; }
-        .header { text-align: center; padding: 70px 20px 40px; }
-        .header h1 { font-size: 2.8em; font-weight: 700; margin: 0 0 12px; letter-spacing: -1px; }
-        .header .subtitle { color: #555; font-size: 1.05em; font-weight: 400; }
-        .container { display: flex; justify-content: center; gap: 30px; padding: 20px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
-
-        .card-link { text-decoration: none; color: inherit; display: block; width: 360px; max-width: 100%; }
-        .card {
-            background: #fff; border-radius: 24px; overflow: hidden;
-            box-shadow: 0 12px 32px rgba(30, 80, 160, 0.10);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-            height: 100%; display: flex; flex-direction: column;
+        :root {
+            --ink: #1c1c1e;
+            --muted: #6b6b70;
+            --line: #e2e2e6;
+            --card: #ffffff;
+            --bg: #f1f1f3;
+            --accent: #3a3a3f;
+            --accent-soft: #ececef;
         }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 22px 44px rgba(30, 80, 160, 0.18); }
-
-        .img-wrapper { position: relative; height: 240px; overflow: hidden; }
-        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-        .card:hover .img-wrapper img { transform: scale(1.06); }
-
-        .badge-top {
-            position: absolute; top: 14px; left: 14px;
-            background: #eaf2ff; color: #1e50a0; font-weight: 600; font-size: 0.78em;
-            padding: 6px 12px; border-radius: 14px;
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            overflow-x: hidden;
         }
-        .badge-addr {
-            position: absolute; top: 14px; right: 14px;
-            background: rgba(255,255,255,0.92); color: #1a1a1a; font-weight: 500; font-size: 0.78em;
-            padding: 6px 12px; border-radius: 14px; backdrop-filter: blur(4px);
-        }
+        .bg-orbs { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #f1f1f3; }
+        .bg-orbs::before, .bg-orbs::after { content: ''; position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; }
+        .bg-orbs::before { width: 520px; height: 520px; background: #d9d9de; top: -160px; left: -120px; animation: floatA 16s ease-in-out infinite alternate; }
+        .bg-orbs::after { width: 460px; height: 460px; background: #cfcfd6; bottom: -140px; right: -100px; animation: floatB 20s ease-in-out infinite alternate; }
+        @keyframes floatA { to { transform: translate(80px, 60px) scale(1.1); } }
+        @keyframes floatB { to { transform: translate(-70px, -50px) scale(1.08); } }
 
-        .card-content { padding: 24px 24px 22px; display: flex; flex-direction: column; flex-grow: 1; }
-        .card-content h2 { margin: 0 0 10px; font-size: 1.45em; font-weight: 700; letter-spacing: -0.4px; }
+        .hero { max-width: 1200px; margin: 0 auto; padding: 70px 24px 30px; display: flex; flex-direction: column; gap: 18px; }
+        .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); padding: 7px 14px; border-radius: 999px; font-size: .82em; font-weight: 500; color: var(--muted); width: fit-content; animation: rise .8s ease both; }
+        .hero h1 { margin: 0; font-size: clamp(2.1em, 4.5vw, 3.2em); font-weight: 800; letter-spacing: -1.5px; line-height: 1.08; max-width: 720px; animation: rise .9s ease .1s both; }
+        .hero p { margin: 0; color: var(--muted); font-size: 1.05em; max-width: 560px; line-height: 1.6; animation: rise .9s ease .2s both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
 
-        .meta-row { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 8px; font-size: 0.92em; color: #3a3a3a; }
-        .meta-row span { display: inline-flex; align-items: center; gap: 6px; }
-        .meta-row i { color: #1e50a0; }
-        .meta-terms { color: #2e7d32; font-size: 0.92em; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+        .grid { max-width: 1200px; margin: 30px auto 0; padding: 0 24px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 26px; }
+        .card { background: var(--card); border-radius: 22px; border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 6px 24px rgba(0,0,0,0.05); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease; animation: rise .9s ease both; }
+        .card:nth-child(1) { animation-delay: .15s; }
+        .card:nth-child(2) { animation-delay: .3s; }
+        .card:nth-child(3) { animation-delay: .45s; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 22px 46px rgba(0,0,0,0.12); }
 
-        .card-desc { color: #666; font-size: 0.93em; line-height: 1.65; margin: 0 0 20px; flex-grow: 1; }
+        .card-media { position: relative; height: 210px; overflow: hidden; }
+        .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease, filter .8s ease; filter: grayscale(15%) contrast(1.02); }
+        .card:hover .card-media img { transform: scale(1.07); filter: grayscale(0%) contrast(1.04); }
+        .chip { position: absolute; top: 12px; left: 12px; background: rgba(28,28,30,.86); color: #fff; font-size: .75em; font-weight: 600; letter-spacing: .2px; padding: 6px 11px; border-radius: 9px; backdrop-filter: blur(4px); }
+        .chip-addr { position: absolute; bottom: 12px; left: 12px; background: rgba(255,255,255,.92); color: #333; font-size: .74em; font-weight: 500; padding: 5px 10px; border-radius: 9px; display: inline-flex; align-items: center; gap: 5px; }
 
-        .price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid #eee; }
-        .price-main { font-size: 1.5em; font-weight: 700; color: #111; }
-        .price-main small { font-size: 0.55em; font-weight: 400; color: #777; }
-        .price-sub { font-size: 0.78em; color: #1e50a0; font-weight: 500; margin-top: 4px; line-height: 1.4; }
-        .btn-book {
-            background: #1e50a0; color: #fff; border: none; border-radius: 14px;
-            padding: 12px 22px; font-weight: 600; font-size: 0.9em; white-space: nowrap;
-            cursor: pointer; transition: background 0.25s;
-        }
-        .btn-book:hover { background: #173d7a; }
+        .card-body { padding: 22px 22px 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-body h2 { margin: 0 0 8px; font-size: 1.28em; font-weight: 700; letter-spacing: -.4px; }
+        .specs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .86em; color: var(--muted); margin-bottom: 12px; }
+        .specs span { display: inline-flex; align-items: center; gap: 6px; }
+        .specs i { color: var(--accent); font-size: .95em; }
+        .desc { font-size: .9em; line-height: 1.65; color: #55555a; margin: 0 0 18px; flex-grow: 1; }
 
-        .footer { background: #1a1a1a; color: #fff; text-align: center; padding: 50px 20px; margin-top: 60px; }
-        .footer h3 { margin: 0 0 10px; font-weight: 500; }
-        .footer p { color: #aaa; margin: 0 0 25px; }
-        .contact-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; background: #222; color: #fff; text-decoration: none; border-radius: 30px; font-weight: 500; border: 1px solid #333; transition: background 0.25s; }
-        .btn:hover { background: #333; }
+        .card-foot { border-top: 1px solid var(--line); padding-top: 15px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+        .price-wrap { display: flex; flex-direction: column; gap: 5px; }
+        .price { font-size: 1.42em; font-weight: 800; letter-spacing: -.5px; transition: color .3s; }
+        .card:hover .price { color: #000; }
+        .price small { font-size: .5em; font-weight: 500; color: var(--muted); }
+        .note { font-size: .74em; color: var(--muted); line-height: 1.4; }
+        .note b { color: #333; font-weight: 600; }
+        .go { background: var(--ink); color: #fff; border: none; border-radius: 12px; padding: 11px 18px; font-size: .84em; font-weight: 600; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: background .25s, transform .25s, box-shadow .25s; }
+        .go:hover { background: #000; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,.22); }
+        .go i { transition: transform .25s; }
+        .go:hover i { transform: translateX(3px); }
+
+        .strip { max-width: 1200px; margin: 10px auto 60px; padding: 0 24px; animation: rise .9s ease .55s both; }
+        .strip-inner { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; box-shadow: 0 6px 24px rgba(0,0,0,0.04); }
+        .strip-item { display: flex; gap: 12px; align-items: flex-start; }
+        .strip-item i { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: .95em; }
+        .strip-item h4 { margin: 0 0 4px; font-size: .92em; font-weight: 600; }
+        .strip-item p { margin: 0; font-size: .82em; color: var(--muted); line-height: 1.5; }
+
+        .footer { background: #1c1c1e; color: #fff; text-align: center; padding: 50px 20px; margin-top: 40px; }
+        .footer h3 { margin: 0 0 8px; font-weight: 600; font-size: 1.25em; }
+        .footer p { color: #9a9aa2; margin: 0 0 22px; font-size: .92em; }
+        .contacts { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; background: #2a2a2e; color: #fff; text-decoration: none; border-radius: 26px; font-weight: 500; font-size: .9em; border: 1px solid #3a3a3f; transition: background .25s, transform .25s, box-shadow .25s; }
+        .btn:hover { background: #3a3a3f; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,.35); }
         .btn-max { background: #2b59c3; border-color: #2b59c3; }
-        .privacy-link { color: #999; font-size: 0.85em; }
+        .btn-max:hover { background: #1d3f8f; }
+        .privacy-link { color: #8a8a90; font-size: .82em; }
 
-        @media (max-width: 768px) {
-            .header h1 { font-size: 2.1em; }
-            .card-link { width: 100%; }
-            .contact-buttons { flex-direction: column; }
+        @media (max-width: 680px) {
+            .hero { padding: 46px 18px 22px; }
+            .grid { padding: 0 18px 30px; gap: 20px; }
+            .card-foot { flex-direction: column; align-items: stretch; }
+            .go { justify-content: center; }
+            .contacts { flex-direction: column; }
             .btn { justify-content: center; }
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h1>Уютные студии в аренду</h1>
-        <div class="subtitle">г. Шахты, пос. Майский · 500 м от трассы М-4 «Дон»</div>
-    </div>
+    <div class="bg-orbs"></div>
 
-    <div class="container">
-        <!-- Квартира 1 -->
-        <a href="/flat1" class="card-link">
-            <div class="card">
-                <div class="img-wrapper">
-                    <img src="{{ url_for('static', filename='flat1.jpg') }}" alt="Крупногабаритная">
-                    <div class="badge-top">Крупногабаритная</div>
-                    <div class="badge-addr"><i class="fas fa-map-marker-alt"></i> бульвар Аллейный, 11</div>
+    <section class="hero">
+        <span class="hero-tag"><i class="fas fa-map-marker-alt"></i> г. Шахты · пос. Майский · 500 м от М-4</span>
+        <h1>Квартиры посуточно<br>для спокойной остановки</h1>
+        <p>Три варианта на разное количество гостей: от компактной студии до крупногабаритной квартиры на 8 человек. Все — с парковкой во дворе и заселением по паспорту.</p>
+    </section>
+
+    <section class="grid">
+        <!-- 1 -->
+        <a href="flat1.html" style="text-decoration:none;color:inherit;">
+            <article class="card">
+                <div class="card-media">
+                    <img src="static/flat1.jpg" alt="Крупногабаритная">
+                    <span class="chip">Крупногабаритная</span>
+                    <span class="chip-addr"><i class="fas fa-location-dot"></i> б-р Аллейный, 11</span>
                 </div>
-                <div class="card-content">
-                    <h2>Студия №1 (Крупногабаритная)</h2>
-                    <div class="meta-row">
-                        <span><i class="fas fa-users"></i> До 8 гостей</span>
+                <div class="card-body">
+                    <h2>Квартира №1 — на 8 человек</h2>
+                    <div class="specs">
+                        <span><i class="fas fa-user-group"></i> до 8 гостей</span>
                         <span><i class="fas fa-bed"></i> 2 кровати + 2 дивана</span>
+                        <span><i class="fas fa-robot"></i> Алиса</span>
                     </div>
-                    <div class="meta-terms"><i class="fas fa-clock"></i> Заезд с 14:00 · выезд до 12:00</div>
-                    <p class="card-desc">Просторная квартира на 8 человек. Всё для комфортного проживания, во дворе парковка, возможен поздний заезд и ранний выезд.</p>
-                    <div class="price-row">
-                        <div>
-                            <div class="price-main">2800 ₽ <small>/ сутки</small></div>
-                            <div class="price-sub">за 2 чел. · доп. место 500 ₽<br>от 1 суток</div>
+                    <p class="desc">Просторная квартира с полным набором техники и посуды. Во дворе парковка, рядом «Магнит» и аптека, возможен поздний заезд и ранний выезд.</p>
+                    <div class="card-foot">
+                        <div class="price-wrap">
+                            <div class="price">2 800 ₽ <small>/ ночь</small></div>
+                            <div class="note">за 2 гостей · доп. место <b>+500 ₽</b><br>минимум — 1 сутки</div>
                         </div>
-                        <button class="btn-book">Забронировать</button>
+                        <button class="go">Подробнее <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </div>
-            </div>
+            </article>
         </a>
 
-        <!-- Квартира 2 -->
-        <a href="/flat2" class="card-link">
-            <div class="card">
-                <div class="img-wrapper">
-                    <img src="{{ url_for('static', filename='flat2.jpg') }}" alt="Уютная студия">
-                    <div class="badge-top">Уютная студия</div>
-                    <div class="badge-addr"><i class="fas fa-map-marker-alt"></i> бульвар Аллейный, 11</div>
+        <!-- 2 -->
+        <a href="flat2.html" style="text-decoration:none;color:inherit;">
+            <article class="card">
+                <div class="card-media">
+                    <img src="static/flat2.jpg" alt="Уютная студия">
+                    <span class="chip">Уютная студия</span>
+                    <span class="chip-addr"><i class="fas fa-location-dot"></i> б-р Аллейный, 11</span>
                 </div>
-                <div class="card-content">
-                    <h2>Студия №2 (Уютная студия)</h2>
-                    <div class="meta-row">
-                        <span><i class="fas fa-users"></i> До 4 гостей</span>
-                        <span><i class="fas fa-snowflake"></i> Сплит-система</span>
+                <div class="card-body">
+                    <h2>Квартира №2 — студия с балконом</h2>
+                    <div class="specs">
+                        <span><i class="fas fa-user-group"></i> до 4 гостей</span>
+                        <span><i class="fas fa-snowflake"></i> сплит-система</span>
+                        <span><i class="fas fa-door-open"></i> панорамный балкон</span>
                     </div>
-                    <div class="meta-terms"><i class="fas fa-clock"></i> Заезд с 14:00 · выезд до 12:00</div>
-                    <p class="card-desc">Уютная студия на 4 человек с панорамным прозрачным балконом. Рядом рынок, «Магнит», аптека, парковка во дворе.</p>
-                    <div class="price-row">
-                        <div>
-                            <div class="price-main">2700 ₽ <small>/ сутки</small></div>
-                            <div class="price-sub">за 2 чел. · доп. место 500 ₽<br>от 1 суток</div>
+                    <p class="desc">Светлая студия с прозрачным балконом. Есть всё для комфортной остановки: техника, посуда, свежее бельё и полотенца.</p>
+                    <div class="card-foot">
+                        <div class="price-wrap">
+                            <div class="price">2 700 ₽ <small>/ ночь</small></div>
+                            <div class="note">за 2 гостей · доп. место <b>+500 ₽</b><br>минимум — 1 сутки</div>
                         </div>
-                        <button class="btn-book">Забронировать</button>
+                        <button class="go">Подробнее <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </div>
-            </div>
+            </article>
         </a>
 
-        <!-- Квартира 3 -->
-        <a href="/flat3" class="card-link">
-            <div class="card">
-                <div class="img-wrapper">
-                    <img src="{{ url_for('static', filename='flat3.jpg') }}" alt="Эконом">
-                    <div class="badge-top">Эконом</div>
-                    <div class="badge-addr"><i class="fas fa-map-marker-alt"></i> бульвар Аллейный, 11</div>
+        <!-- 3 -->
+        <a href="flat3.html" style="text-decoration:none;color:inherit;">
+            <article class="card">
+                <div class="card-media">
+                    <img src="static/flat3.jpg" alt="Эконом">
+                    <span class="chip">Эконом</span>
+                    <span class="chip-addr"><i class="fas fa-location-dot"></i> б-р Аллейный, 11</span>
                 </div>
-                <div class="card-content">
-                    <h2>Студия №3 (Эконом)</h2>
-                    <div class="meta-row">
-                        <span><i class="fas fa-users"></i> До 4 гостей</span>
+                <div class="card-body">
+                    <h2>Квартира №3 — эконом-вариант</h2>
+                    <div class="specs">
+                        <span><i class="fas fa-user-group"></i> до 4 гостей</span>
                         <span><i class="fas fa-tv"></i> Smart TV</span>
+                        <span><i class="fas fa-parking"></i> своё парковочное место</span>
                     </div>
-                    <div class="meta-terms"><i class="fas fa-clock"></i> Заезд с 14:00 · выезд до 12:00</div>
-                    <p class="card-desc">Чистая и уютная квартира на 4 человек: двуспальная кровать и раскладной диван. Своё парковочное место во дворе.</p>
-                    <div class="price-row">
-                        <div>
-                            <div class="price-main">2400 ₽ <small>/ сутки</small></div>
-                            <div class="price-sub">за 2 чел. · доп. место 500 ₽<br>от 1 суток</div>
+                    <p class="desc">Чистая квартира с двуспальной кроватью и раскладным диваном. Оптимальный вариант для поездки на 1–2 ночи.</p>
+                    <div class="card-foot">
+                        <div class="price-wrap">
+                            <div class="price">2 400 ₽ <small>/ ночь</small></div>
+                            <div class="note">за 2 гостей · доп. место <b>+500 ₽</b><br>минимум — 1 сутки</div>
                         </div>
-                        <button class="btn-book">Забронировать</button>
+                        <button class="go">Подробнее <i class="fas fa-arrow-right"></i></button>
                     </div>
                 </div>
-            </div>
+            </article>
         </a>
-    </div>
+    </section>
 
-    <div class="footer">
-        <h3>Остались вопросы?</h3>
-        <p>Свяжитесь со мной для бронирования</p>
-        <div class="contact-buttons">
+    <section class="strip">
+        <div class="strip-inner">
+            <div class="strip-item">
+                <i class="fas fa-clock"></i>
+                <div><h4>Заезд и выезд</h4><p>Заезд с 14:00, выезд до 12:00. Возможен поздний заезд и ранний выезд.</p></div>
+            </div>
+            <div class="strip-item">
+                <i class="fas fa-id-card"></i>
+                <div><h4>Документы</h4><p>Заселение строго по паспорту. Отчётные документы — по запросу.</p></div>
+            </div>
+            <div class="strip-item">
+                <i class="fas fa-paw"></i>
+                <div><h4>Животные</h4><p>Размещение с питомцем — доплата 500 ₽ при заселении.</p></div>
+            </div>
+            <div class="strip-item">
+                <i class="fas fa-broom"></i>
+                <div><h4>Уборка</h4><p>Проводится после каждого гостя. Курение в квартирах запрещено.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <h3>Связаться для бронирования</h3>
+        <p>Ответим на вопросы и подберём удобный вариант</p>
+        <div class="contacts">
             <a href="tel:+79094298915" class="btn"><i class="fas fa-phone-alt"></i> +7 (909) 429-89-15</a>
             <a href="https://t.me/biaquwx" class="btn" target="_blank"><i class="fab fa-telegram-plane"></i> Telegram</a>
             <a href="#" onclick="navigator.clipboard.writeText('+79094298915'); alert('Номер скопирован!'); return false;" class="btn btn-max"><i class="fas fa-comment-dots"></i> MAX</a>
         </div>
-        <p style="margin-top:25px;"><a href="/privacy" class="privacy-link">Согласие на обработку персональных данных</a></p>
-    </div>
+        <p style="margin-top:22px;"><a href="privacy.html" class="privacy-link">Согласие на обработку персональных данных</a></p>
+    </footer>
 </body>
 </html>
